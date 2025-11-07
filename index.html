@@ -4,50 +4,94 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todooey - A Simple Todo List App</title>
+    <title>Standup List - Based on Todooey</title>
     <link rel="stylesheet" href="style.css">
-    <script src="https://unpkg.com/vue"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap');
+    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@24,400,1,0" />
+    <script src="https://unpkg.com/vue@^2"></script>
   </head>
 
   <body>
     <div class="container">
       <div id="app">
-        <h1 class="">My Todo List</h1>
-        <div class="card">
-          <div class="flex">
-            <input v-model="newItem" @keyup.enter="addItem" placeholder="Add new todo" />
-            <button @click="addItem" :disabled="newItem.length === 0">Add</button>
-          </div>
-        </div>
         <div class="card">
           <div class="card-inner">
-            <h2>Todo</h2>
             <ul class="list">
-              <li class="list-item" :class="{completed: item.completed}" v-for="item in reversedItems">
-                <div class="list-item-toggle" @click="toggleCompleted(item)"></div><span>{{ item.name }}</span>
+              <li class="list-item" :class="{completed: item.completed}" v-for="item in items">
+                <div class="list-item-toggle" @click="toggleCompleted(item)"><span class="material-symbols-sharp">record_voice_over</span></div><span>{{ item.name }}</span>
                 <div class="list-item-delete" @click="removeItem(item)">X</div>
               </li>
             </ul>
+          </div>
+        </div>
+        <div class="card newItem">
+          <div class="flex">
+            <input v-model="newItem" @keyup.enter="addItem" placeholder="" />
+            <button @click="addItem" :disabled="newItem.length === 0">Add</button>
           </div>
         </div>
       </div>
     </div>
 
     <script>
-      new Vue( {
+      standupList = new Vue( {
         el: '#app',
         data: {
           newItem: '',
           items: [
             {
               id: 1,
-              name: 'Clean the fridge',
+              name: 'Adam',
+              completed: false,
+            },
+/*
+            {
+              id: 2,
+              name: 'Chris',
+              completed: false,
+            },
+*/
+            {
+              id: 3,
+              name: 'David B',
               completed: false,
             },
             {
-              id: 2,
-              name: 'Walk the dogs',
-              completed: true,
+              id: 4,
+              name: 'David M',
+              completed: false,
+            },
+            {
+              id: 5,
+              name: 'David V',
+              completed: false,
+            },
+            {
+              id: 6,
+              name: 'Erik',
+              completed: false,
+            },
+            {
+              id: 7,
+              name: 'Jey',
+              completed: false,
+            },
+            {
+              id: 8,
+              name: 'Micah',
+              completed: false,
+            },
+            {
+              id: 9,
+              name: 'Myles',
+              completed: false,
+            },
+            {
+              id: 10,
+              name: 'Tom',
+              completed: false,
             },
           ],
         },
@@ -55,14 +99,20 @@
           reversedItems() {
             return this.items.slice( 0 ).reverse();
           },
+          nameSort() {
+              console.log(this.items[0].name);
+            return this.items.sort((a, b) => this.items.name.localeCompare(this.items.name))
+          },
         },
         methods: {
           addItem: function () {
             this.items.push( {
-              id: this.items.length + 1,
+              id: this.items.length - 2,
               name: this.newItem,
               completed: false,
             } );
+            // Sort by name
+            this.items.sort((a, b) => a.name.localeCompare(b.name));
             this.newItem = '';
           },
           toggleCompleted: function ( item ) {
